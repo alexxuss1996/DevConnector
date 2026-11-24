@@ -1,12 +1,19 @@
 import { expect, test } from "@playwright/test";
 
-// The title alone comes from the root layout's static `metadata`, so it holds
-// even if the page body is empty or throws below the layout. Assert the body.
-test("renders the current home page", async ({ page }) => {
+test("renders the landing page", async ({ page }) => {
   await page.goto("/");
 
   await expect(page).toHaveTitle("DevConnector");
+
+  const main = page.getByRole("main");
   await expect(
-    page.getByRole("heading", { name: "Welcome to DevConnector", level: 1 }),
+    main.getByRole("heading", {
+      name: "Connect with fellow developers worldwide",
+      level: 1,
+    }),
   ).toBeVisible();
+  await expect(main.getByRole("link", { name: "Sign in" }).first()).toHaveAttribute(
+    "href",
+    "/login",
+  );
 });

@@ -26,8 +26,10 @@ export function SiteHeader({ actions }: SiteHeaderProps) {
         <Flex minH={14} align="center" justify="space-between" gap={4}>
           <ChakraLink asChild color="fg" textDecoration="none" _hover={{ textDecoration: "none" }}>
             <NextLink href="/" aria-label="DevConnector home">
-              <Flex align="center" gap={2}>
-                <Box aria-hidden boxSize="8px" bg="blue.solid" flexShrink={0} />
+              <Flex align="center" gap={1}>
+                <Text fontWeight="semibold" fontSize="sm" color="blue.solid" letterSpacing="-0.01em">
+                  {"</>"}
+                </Text>
                 <Text fontWeight="semibold" fontSize="sm" letterSpacing="-0.01em">
                   DevConnector
                 </Text>
