@@ -1,0 +1,39 @@
+# Local stack: Mongo + the API image from Dockerfile.api. The web app runs on
+# the host (`pnpm --filter web dev`) and talks to the API on localhost:4000.
+#
+#   cp apps/api/.env.example apps/api/.env.local
+#   docker compose up -d --build
+#
+# Mongo data lives in the `mongo-data` volume, so it survives `down` but not
+# `down -v`. The API reads everything else from apps/api/.env.local; only
+# MONGODB_URI is overridden, because `localhost` inside a container is the
+# container itself, not the mongo service.
+services:
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "4000:4000"
+    env_file:
+      - apps/api/.env.local
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/devconnector
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo-data:
