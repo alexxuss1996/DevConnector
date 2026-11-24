@@ -1,13 +1,19 @@
 "use client";
 
 import { Input, Textarea } from "@chakra-ui/react";
-import * as React from "react";
+import React from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
-import { NativeSelectField, NativeSelectRoot } from "@/components/ui/native-select";
-import { NumberInputField, NumberInputRoot } from "@/components/ui/number-input";
+import {
+  NativeSelectField,
+  NativeSelectRoot,
+} from "@/components/ui/native-select";
+import {
+  NumberInputField,
+  NumberInputRoot,
+} from "@/components/ui/number-input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Radio, RadioGroup } from "@/components/ui/radio";
 import { Switch } from "@/components/ui/switch";
@@ -43,7 +49,11 @@ export function ExampleForm({ onSubmit }: ExampleFormProps) {
       onSubmit={handleSubmit(onSubmit)}
       style={{ display: "grid", gap: 16, maxWidth: 480 }}
     >
-      <Field label="Name" invalid={!!errors.name} errorText={errors.name?.message}>
+      <Field
+        label="Name"
+        invalid={!!errors.name}
+        errorText={errors.name?.message}
+      >
         <Input {...register("name")} placeholder="Alex" />
       </Field>
       <Field

@@ -5,23 +5,23 @@ import {
   type InputAddonProps,
   InputElement,
   type InputElementProps,
-} from "@chakra-ui/react"
-import * as React from "react"
+} from "@chakra-ui/react";
+import React from "react";
 
 export interface InputGroupProps extends BoxProps {
-  startElement?: React.ReactNode
-  startElementProps?: InputElementProps
-  endElement?: React.ReactNode
-  endElementProps?: InputElementProps
+  startElement?: React.ReactNode;
+  startElementProps?: InputElementProps;
+  endElement?: React.ReactNode;
+  endElementProps?: InputElementProps;
 
-  startAddon?: React.ReactNode
-  startAddonProps?: InputAddonProps
-  endAddon?: React.ReactNode
-  endAddonProps?: InputAddonProps
+  startAddon?: React.ReactNode;
+  startAddonProps?: InputAddonProps;
+  endAddon?: React.ReactNode;
+  endAddonProps?: InputAddonProps;
 
-  children: React.ReactElement<InputElementProps>
-  startOffset?: InputElementProps["paddingStart"]
-  endOffset?: InputElementProps["paddingEnd"]
+  children: React.ReactElement<InputElementProps>;
+  startOffset?: InputElementProps["paddingStart"];
+  endOffset?: InputElementProps["paddingEnd"];
 }
 
 export const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(
@@ -39,10 +39,10 @@ export const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(
       startOffset = "6px",
       endOffset = "6px",
       ...rest
-    } = props
+    } = props;
 
     const child =
-      React.Children.only<React.ReactElement<InputElementProps>>(children)
+      React.Children.only<React.ReactElement<InputElementProps>>(children);
 
     return (
       <Group ref={ref} {...rest}>
@@ -72,6 +72,6 @@ export const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(
         )}
         {endAddon && <InputAddon {...endAddonProps}>{endAddon}</InputAddon>}
       </Group>
-    )
+    );
   },
-)
+);
