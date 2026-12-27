@@ -9,7 +9,8 @@
     "check-types": "turbo run check-types",
     "test": "turbo run test",
     "test:e2e": "turbo run test:e2e",
-    "heroku-build": "turbo run build --filter=api"
+    "heroku-build": "turbo run build --filter=api",
+    "docker": "docker compose up -d --wait mongo"
   },
   "devDependencies": {
     "prettier": "^3.7.4",
