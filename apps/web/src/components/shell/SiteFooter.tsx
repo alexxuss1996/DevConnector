@@ -3,6 +3,7 @@
 import NextLink from "next/link";
 import { Box, Flex, Link as ChakraLink, Text } from "@chakra-ui/react";
 
+import { Link } from "@/i18n/navigation";
 import { loginHref } from "@/lib/auth-redirect";
 
 export function SiteFooter() {
@@ -25,9 +26,10 @@ export function SiteFooter() {
 }
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  const LinkComponent = href.startsWith("#") ? NextLink : Link;
   return (
     <ChakraLink asChild color="fg" textDecoration="none" _hover={{ color: "blue.solid" }}>
-      <NextLink href={href}>{children}</NextLink>
+      <LinkComponent href={href}>{children}</LinkComponent>
     </ChakraLink>
   );
 }

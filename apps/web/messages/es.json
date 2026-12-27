@@ -2,5 +2,8 @@
   "meta": {
     "title": "DevConnector",
     "description": "Red social para desarrolladores"
+  },
+  "common": {
+    "language": "Idioma"
   }
 }

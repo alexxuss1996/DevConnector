@@ -1,11 +1,12 @@
 "use client";
 
 import NextLink from "next/link";
-import { usePathname } from "next/navigation";
 import { Box, Flex, Link as ChakraLink, Skeleton, Text } from "@chakra-ui/react";
 
 import { Button } from "@/components/ui/button";
 import { ColorModeButton } from "@/components/ui/color-mode";
+import { LocaleSwitcher } from "@/components/shell/LocaleSwitcher";
+import { Link, usePathname } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
 import { loginHref } from "@/lib/auth-redirect";
 import { useLogoutMutation, useMyProfile } from "@/lib/queries";
@@ -26,7 +27,7 @@ export function SiteHeader({ actions }: SiteHeaderProps) {
       <Box maxW="1080px" mx="auto" px={{ base: 4, md: 6 }}>
         <Flex minH={14} align="center" justify="space-between" gap={4}>
           <ChakraLink asChild color="fg" textDecoration="none" _hover={{ textDecoration: "none" }}>
-            <NextLink href="/" aria-label="DevConnector home">
+            <Link href="/" aria-label="DevConnector home">
               <Flex align="center" gap={1}>
                 <Text fontWeight="semibold" fontSize="sm" color="blue.solid" letterSpacing="-0.01em">
                   {"</>"}
@@ -40,13 +41,14 @@ export function SiteHeader({ actions }: SiteHeaderProps) {
                   DevConnector
                 </Text>
               </Flex>
-            </NextLink>
+            </Link>
           </ChakraLink>
 
           <Flex align="center" gap={{ base: 2, md: 4, lg: 6 }}>
             {actions ?? <SessionActions />}
-            {/* Own chrome rather than part of `actions`, so the switch appears
+            {/* Own chrome rather than part of `actions`, so the switches appear
                 identically whether or not there is a session. */}
+            <LocaleSwitcher />
             <ColorModeButton size="sm" />
           </Flex>
         </Flex>
@@ -87,7 +89,7 @@ function SessionActions() {
           variant={onRegister ? "outline" : "solid"}
           asChild
         >
-          <NextLink href={loginHref("/")}>Sign in</NextLink>
+          <Link href={loginHref("/")}>Sign in</Link>
         </Button>
         <Button
           size="sm"
@@ -95,7 +97,7 @@ function SessionActions() {
           variant={onRegister ? "solid" : "outline"}
           asChild
         >
-          <NextLink href="/register">Sign up</NextLink>
+          <Link href="/register">Sign up</Link>
         </Button>
       </>
     );

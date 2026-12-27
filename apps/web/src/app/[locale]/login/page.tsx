@@ -1,8 +1,9 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import NextLink from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+
+import { Link, useRouter } from "@/i18n/navigation";
 import { Link as ChakraLink, Text, Input } from "@chakra-ui/react";
 import { LuArrowRight, LuMail } from "react-icons/lu";
 
@@ -88,7 +89,7 @@ function LoginForm() {
       <Text textAlign="center" fontSize="sm" color="muted">
         Don&apos;t have an account?{" "}
         <ChakraLink asChild color="primary.fg" fontWeight="semibold">
-          <NextLink href="/register">Sign up</NextLink>
+          <Link href="/register">Sign up</Link>
         </ChakraLink>
       </Text>
 

@@ -1,13 +1,14 @@
 "use client";
 
 import { Suspense, useEffect } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Text } from "@chakra-ui/react";
 
 import { PageShell } from "@/components/shell/PageShell";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
 import { useMyProfile } from "@/lib/queries";
 

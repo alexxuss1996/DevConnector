@@ -1,26 +1,20 @@
 // @vitest-environment jsdom
-import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import { act } from "react";
-import { createRoot } from "react-dom/client";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
+
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ href, children, ...props }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}));
 
 import { SiteFooter } from "@/components/shell/SiteFooter";
+import { renderWithIntl } from "@/test/render";
 
 test("shows Developers, Sign in, and Sign up links", async () => {
-  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT =
-    true;
-
-  const container = document.createElement("div");
-  document.body.append(container);
-  const root = createRoot(container);
-
-  await act(async () => {
-    root.render(
-      <ChakraProvider value={defaultSystem}>
-        <SiteFooter />
-      </ChakraProvider>,
-    );
-  });
+  const { container, root } = await renderWithIntl(<SiteFooter />);
 
   const links = [...container.querySelectorAll("a")];
   expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([

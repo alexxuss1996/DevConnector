@@ -10,9 +10,12 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(""),
+}));
+
+vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({ replace: mocks.replace }),
   usePathname: () => "/posts",
-  useSearchParams: () => new URLSearchParams(""),
 }));
 
 vi.mock("@/lib/queries", () => ({

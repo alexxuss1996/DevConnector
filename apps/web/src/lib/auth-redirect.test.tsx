@@ -1,7 +1,5 @@
 // @vitest-environment jsdom
-import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import { act } from "react";
-import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "@/lib/api/client";
@@ -9,9 +7,12 @@ import { ApiError } from "@/lib/api/client";
 const navMocks = vi.hoisted(() => ({ replace: vi.fn() }));
 
 vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(""),
+}));
+
+vi.mock("@/i18n/navigation", () => ({
   useRouter: () => ({ replace: navMocks.replace }),
   usePathname: () => "/posts",
-  useSearchParams: () => new URLSearchParams(""),
 }));
 
 import {
@@ -20,6 +21,7 @@ import {
   safeNextPath,
   useUnauthorizedRedirect,
 } from "@/lib/auth-redirect";
+import { renderWithIntl } from "@/test/render";
 
 describe("loginHref", () => {
   it("builds a login URL preserving next", () => {
@@ -54,14 +56,7 @@ describe("useUnauthorizedRedirect", () => {
   }
 
   async function render(node: React.ReactNode) {
-    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-    const container = document.createElement("div");
-    document.body.append(container);
-    const root = createRoot(container);
-    await act(async () => {
-      root.render(<ChakraProvider value={defaultSystem}>{node}</ChakraProvider>);
-    });
-    return { container, root };
+    return renderWithIntl(node);
   }
 
   it("redirects to login preserving next on 401", async () => {

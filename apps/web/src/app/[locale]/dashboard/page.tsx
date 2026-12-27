@@ -1,12 +1,12 @@
 "use client";
 
-import NextLink from "next/link";
 import { Heading, Stack, Text } from "@chakra-ui/react";
 
 import { PageShell } from "@/components/shell/PageShell";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/client";
+import { Link } from "@/i18n/navigation";
 import { loginHref } from "@/lib/auth-redirect";
 import { useMyProfile } from "@/lib/queries";
 
@@ -36,7 +36,7 @@ export default function DashboardPage() {
           </Heading>
           <Text color="muted">Sign in to view this page.</Text>
           <Button colorPalette="blue" alignSelf="flex-start" asChild>
-            <NextLink href={loginHref("/dashboard")}>Sign in</NextLink>
+            <Link href={loginHref("/dashboard")}>Sign in</Link>
           </Button>
         </Stack>
       </PageShell>
@@ -55,7 +55,7 @@ export default function DashboardPage() {
             : "Signed in. No profile created yet."}
         </Text>
         <Button variant="outline" alignSelf="flex-start" asChild>
-          <NextLink href="/">Back home</NextLink>
+          <Link href="/">Back home</Link>
         </Button>
       </Stack>
     </PageShell>

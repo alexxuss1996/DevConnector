@@ -1,5 +1,7 @@
 import NextLink from "next/link";
 import { Box, Flex, Heading, SimpleGrid, Text } from "@chakra-ui/react";
+
+import { Link } from "@/i18n/navigation";
 import {
   LuArrowRight,
   LuBadgeCheck,
@@ -36,9 +38,9 @@ export function LandingActions({ signedIn, isLoading, onDark = true }: LandingAc
   return (
     <Flex direction={{ base: "column", sm: "row" }} gap={3} justify="center" w={{ base: "full", sm: "auto" }}>
       <Button size="lg" colorPalette="blue" asChild>
-        <NextLink href={authed ? "/dashboard" : "/register"}>
+        <Link href={authed ? "/dashboard" : "/register"}>
           {authed ? "Open dashboard" : "Sign up"}
-        </NextLink>
+        </Link>
       </Button>
       <Button
         size="lg"

@@ -1,8 +1,9 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import NextLink from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+
+import { Link, useRouter } from "@/i18n/navigation";
 import { Flex, Input, Stack, Text, Textarea } from "@chakra-ui/react";
 
 import { PageShell } from "@/components/shell/PageShell";
@@ -96,7 +97,7 @@ function CreateProfileForm() {
         <Stack gap={3}>
           <Text color="muted">Could not check your session. Try again.</Text>
           <Button asChild variant="outline" alignSelf="flex-start">
-            <NextLink href="/login">Back to sign in</NextLink>
+            <Link href="/login">Back to sign in</Link>
           </Button>
         </Stack>
       </PageShell>
@@ -178,7 +179,7 @@ function CreateProfileForm() {
 
           <Flex justify="space-between" gap={3} wrap="wrap">
             <Button asChild variant="ghost">
-              <NextLink href="/">Cancel</NextLink>
+              <Link href="/">Cancel</Link>
             </Button>
             <Button type="submit" colorPalette="blue" loading={create.isPending}>
               Create profile

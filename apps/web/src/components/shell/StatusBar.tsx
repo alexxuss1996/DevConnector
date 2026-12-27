@@ -1,8 +1,8 @@
 "use client";
 
-import NextLink from "next/link";
-import { usePathname } from "next/navigation";
 import { Box, Flex, Link as ChakraLink, Text } from "@chakra-ui/react";
+
+import { Link, usePathname } from "@/i18n/navigation";
 
 const ROUTES = [
   { href: "/posts", label: "/posts" },
@@ -38,7 +38,7 @@ export function StatusBar({ detail }: { detail?: React.ReactNode }) {
                   lineHeight="20px"
                   _hover={{ color: "fg", textDecoration: "none" }}
                 >
-                  <NextLink href={route.href}>{route.label}</NextLink>
+                  <Link href={route.href}>{route.label}</Link>
                 </ChakraLink>
               );
             })}

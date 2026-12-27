@@ -1,7 +1,5 @@
 // @vitest-environment jsdom
-import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
 import { act } from "react";
-import { createRoot } from "react-dom/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiError } from "@/lib/api/client";
@@ -12,9 +10,17 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace: mocks.replace }),
-  usePathname: () => "/posts",
   useSearchParams: () => new URLSearchParams(""),
+}));
+
+vi.mock("@/i18n/navigation", () => ({
+  Link: ({ href, children, ...props }: { href: string; children: React.ReactNode }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+  usePathname: () => "/posts",
+  useRouter: () => ({ replace: mocks.replace }),
 }));
 
 vi.mock("@/lib/queries", () => ({
@@ -23,19 +29,10 @@ vi.mock("@/lib/queries", () => ({
 }));
 
 import ProtectedLayout from "@/app/[locale]/(protected)/layout";
+import { renderWithIntl } from "@/test/render";
 
 async function render(node: React.ReactNode) {
-  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-
-  const container = document.createElement("div");
-  document.body.append(container);
-  const root = createRoot(container);
-
-  await act(async () => {
-    root.render(<ChakraProvider value={defaultSystem}>{node}</ChakraProvider>);
-  });
-
-  return { container, root };
+  return renderWithIntl(node);
 }
 
 beforeEach(() => {
