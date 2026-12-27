@@ -1,6 +1,7 @@
 import { useSearchParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { ApiError } from "@/lib/api/client";
+import { routing, type Locale } from "@/i18n/routing";
 
 /** Login URL preserving where the user was headed. */
 export function loginHref(next: string) {
@@ -10,6 +11,16 @@ export function loginHref(next: string) {
 /** Only same-site paths are safe redirect targets after login. */
 export function safeNextPath(next: string | null): string {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+}
+
+/**
+ * Localizes an unprefixed path for `locale`: the default locale keeps
+ * unprefixed paths; other locales get the `/{locale}` segment prepended,
+ * matching the `[locale]` route group.
+ */
+export function localizedNextPath(path: string, locale: Locale): string {
+  if (locale === routing.defaultLocale) return path;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
 }
 
 /** True when the session is dead rather than the request being wrong. */

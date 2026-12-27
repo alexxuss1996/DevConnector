@@ -17,6 +17,7 @@ vi.mock("@/i18n/navigation", () => ({
 
 import {
   isUnauthorizedError,
+  localizedNextPath,
   loginHref,
   safeNextPath,
   useUnauthorizedRedirect,
@@ -38,6 +39,19 @@ describe("safeNextPath", () => {
     expect(safeNextPath("https://evil.example")).toBe("/");
     expect(safeNextPath("//evil.example")).toBe("/");
     expect(safeNextPath(null)).toBe("/");
+  });
+});
+
+describe("localizedNextPath", () => {
+  it("keeps default-locale paths unprefixed", () => {
+    expect(localizedNextPath("/dashboard", "en")).toBe("/dashboard");
+    expect(localizedNextPath("/", "en")).toBe("/");
+  });
+
+  it("prefixes non-default locales", () => {
+    expect(localizedNextPath("/dashboard", "es")).toBe("/es/dashboard");
+    expect(localizedNextPath("/", "es")).toBe("/es");
+    expect(localizedNextPath("/posts?x=1", "uk")).toBe("/uk/posts?x=1");
   });
 });
 

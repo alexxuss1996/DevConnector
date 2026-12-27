@@ -10,11 +10,24 @@ import { API_URL } from "@/lib/api/client";
  * through Google and back to the API callback, which sets the session cookies
  * and redirects to the frontend. Nothing here can observe that redirect, so
  * only a real navigation works.
+ *
+ * `next` is an optional same-site destination to preserve through the flow
+ * (the API stores it in the signed `oauth_next` cookie and redirects there
+ * after the callback).
  */
-export function GoogleAuthButton({ label }: { label: string }) {
+export function GoogleAuthButton({
+  label,
+  next,
+}: {
+  label: string;
+  next?: string;
+}) {
+  const href = next
+    ? `${API_URL}/auth/google?next=${encodeURIComponent(next)}`
+    : `${API_URL}/auth/google`;
   return (
     <Button variant="outline" w="full" asChild>
-      <a href={`${API_URL}/auth/google`}>
+      <a href={href}>
         <FcGoogle size={18} />
         {label}
       </a>
