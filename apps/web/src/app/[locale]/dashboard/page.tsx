@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Heading, Stack, Text } from "@chakra-ui/react";
 
 import { PageShell } from "@/components/shell/PageShell";
@@ -11,6 +12,8 @@ import { loginHref } from "@/lib/auth-redirect";
 import { useMyProfile } from "@/lib/queries";
 
 export default function DashboardPage() {
+  const t = useTranslations("dashboard");
+  const common = useTranslations("common");
   const { data, error, isLoading } = useMyProfile({ retry: false });
 
   // `/profiles/me` 401s when signed out and 404s when signed in without a
@@ -32,11 +35,11 @@ export default function DashboardPage() {
       <PageShell>
         <Stack gap={4} maxW="34rem">
           <Heading as="h1" size="xl">
-            Access denied
+            {t("accessDenied")}
           </Heading>
-          <Text color="muted">Sign in to view this page.</Text>
+          <Text color="muted">{t("signInToView")}</Text>
           <Button colorPalette="blue" alignSelf="flex-start" asChild>
-            <Link href={loginHref("/dashboard")}>Sign in</Link>
+            <Link href={loginHref("/dashboard")}>{t("signIn")}</Link>
           </Button>
         </Stack>
       </PageShell>
@@ -47,15 +50,17 @@ export default function DashboardPage() {
     <PageShell>
       <Stack gap={4} maxW="34rem">
         <Heading as="h1" size="xl">
-          Dashboard
+          {t("title")}
         </Heading>
         <Text color="muted">
           {data
-            ? `Signed in as ${data.profile.userId.name ?? "a developer"}.`
-            : "Signed in. No profile created yet."}
+            ? t("signedInAs", {
+                name: data.profile.userId.name ?? t("developerFallback"),
+              })
+            : t("noProfile")}
         </Text>
         <Button variant="outline" alignSelf="flex-start" asChild>
-          <Link href="/">Back home</Link>
+          <Link href="/">{common("backHome")}</Link>
         </Button>
       </Stack>
     </PageShell>

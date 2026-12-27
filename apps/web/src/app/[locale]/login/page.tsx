@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { InputGroup } from "@/components/ui/input-group";
 import { PasswordInput } from "@/components/ui/password-input";
-import { ApiError } from "@/lib/api/client";
+import { useApiErrorMessage } from "@/i18n/api-errors";
 import { safeNextPath } from "@/lib/auth-redirect";
 import { useLoginMutation } from "@/lib/queries";
 
@@ -28,6 +28,7 @@ function LoginForm() {
   const router = useRouter();
   const next = safeNextPath(useSearchParams().get("next"));
   const login = useLoginMutation();
+  const apiError = useApiErrorMessage();
   const [error, setError] = useState<string | null>(null);
 
   async function onSubmit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -41,7 +42,7 @@ function LoginForm() {
       });
       router.replace(next);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : t("signInFailed"));
+      setError(apiError(err, "auth.signInFailed"));
     }
   }
 

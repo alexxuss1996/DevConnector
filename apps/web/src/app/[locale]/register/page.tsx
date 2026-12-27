@@ -20,7 +20,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Field } from "@/components/ui/field";
 import { InputGroup } from "@/components/ui/input-group";
 import { PasswordInput } from "@/components/ui/password-input";
-import { ApiError } from "@/lib/api/client";
+import { useApiErrorMessage } from "@/i18n/api-errors";
 import { safeNextPath } from "@/lib/auth-redirect";
 import { useRegisterMutation } from "@/lib/queries";
 
@@ -44,6 +44,7 @@ function RegisterForm() {
   const router = useRouter();
   const next = safeNextPath(useSearchParams().get("next"));
   const register = useRegisterMutation();
+  const apiError = useApiErrorMessage();
 
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -69,7 +70,7 @@ function RegisterForm() {
       // it forwards to `next` once the profile exists.
       router.replace(`/create-profile?next=${encodeURIComponent(next)}`);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : t("registerFailed"));
+      setError(apiError(err, "auth.registerFailed"));
     }
   }
 
