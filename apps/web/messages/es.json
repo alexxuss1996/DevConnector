@@ -23,5 +23,70 @@
   },
   "footer": {
     "tagline": "DevConnector, una comunidad interna de desarrolladores"
+  },
+  "landing": {
+    "openDashboard": "Abrir panel",
+    "signUp": "Registrarse",
+    "connectWithDevs": "Conectar con desarrolladores",
+    "heroTitle": "Conecta con desarrolladores de todo el mundo",
+    "heroSubtitle": "Crea un perfil o portafolio de desarrollador, comparte publicaciones y recibe ayuda de otros desarrolladores en un ecosistema de ingeniería enfocado.",
+    "verified": "Verificado",
+    "previewRole": "Ingeniero de sistemas principal en Vektor Labs",
+    "previewLocation": "Berlín, Alemania",
+    "stats": {
+      "posts": "Publicaciones",
+      "followers": "Seguidores",
+      "helpRate": "Tasa de ayuda"
+    },
+    "coreTech": "Tecnologías principales:",
+    "activity": "Actividad 2024:",
+    "pillars": {
+      "eyebrow": "Ingeniería primero",
+      "title": "Creado por desarrolladores, para desarrolladores",
+      "description": "DevConnector elimina el ruido de los reclutadores corporativos y te ofrece un espacio limpio para mostrar tu trabajo y colaborar.",
+      "profile": {
+        "title": "Crea tu perfil de desarrollador",
+        "body": "Muestra tu stack tecnológico, repositorios de GitHub, biografía y experiencia con estadísticas agregadas automáticamente.",
+        "link": "Explora las funciones del perfil"
+      },
+      "posts": {
+        "title": "Comparte conocimiento y publicaciones",
+        "body": "Participa en debates técnicos, comparativas de código y revisiones de arquitectura con una comunidad global activa.",
+        "link": "Explora el feed de la comunidad"
+      },
+      "discover": {
+        "title": "Descubre y conecta",
+        "body": "Busca desarrolladores por habilidades reales (TypeScript, Go, React, Rust, Python) y encuentra colaboradores o colegas cercanos.",
+        "link": "Ver directorio"
+      }
+    },
+    "community": {
+      "eyebrow": "Debates de la comunidad",
+      "title": "Preguntas reales respondidas por colegas verificados",
+      "description": "Evita respuestas superficiales. Los debates de DevConnector incluyen reproducciones de código, fragmentos ejecutables y soluciones revisadas por colegas.",
+      "replies": "{count} respuestas",
+      "solved": "Resuelto",
+      "checks": {
+        "syntax": "Fragmentos de código markdown con resaltado de sintaxis",
+        "github": "Sincronización directa con repositorios de GitHub",
+        "filter": "Filtra por nivel de experiencia verificado y tecnología"
+      },
+      "discussions": {
+        "first": {
+          "time": "hace 14 min",
+          "tag": "Go / Microservicios",
+          "title": "Optimización del tamaño de los grupos de goroutines bajo cargas gRPC de alto rendimiento"
+        },
+        "second": {
+          "time": "hace 1 h",
+          "tag": "React 19 / Next.js",
+          "title": "Server actions frente a Route Handlers: comparación de latencia en el entorno edge"
+        }
+      }
+    },
+    "final": {
+      "title": "¿Listo para mostrar tu trayectoria en ingeniería?",
+      "description": "Únete a miles de ingenieros de software que comparten portafolios, debaten retos técnicos y crean conexiones profesionales a diario."
+    }
   }
 }

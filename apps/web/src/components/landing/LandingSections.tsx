@@ -1,4 +1,5 @@
 import NextLink from "next/link";
+import { useTranslations } from "next-intl";
 import { Box, Flex, Heading, SimpleGrid, Text } from "@chakra-ui/react";
 
 import { Link } from "@/i18n/navigation";
@@ -31,6 +32,7 @@ export interface LandingActionsProps {
 }
 
 export function LandingActions({ signedIn, isLoading, onDark = true }: LandingActionsProps) {
+  const t = useTranslations("landing");
   // Show the signed-out action while the session probe runs instead of a
   // skeleton: a marketing page should never render a blank primary button.
   const authed = signedIn && !isLoading;
@@ -39,7 +41,7 @@ export function LandingActions({ signedIn, isLoading, onDark = true }: LandingAc
     <Flex direction={{ base: "column", sm: "row" }} gap={3} justify="center" w={{ base: "full", sm: "auto" }}>
       <Button size="lg" colorPalette="blue" asChild>
         <Link href={authed ? "/dashboard" : "/register"}>
-          {authed ? "Open dashboard" : "Sign up"}
+          {authed ? t("openDashboard") : t("signUp")}
         </Link>
       </Button>
       <Button
@@ -50,13 +52,14 @@ export function LandingActions({ signedIn, isLoading, onDark = true }: LandingAc
         _hover={onDark ? { bg: "rgba(255, 255, 255, 0.22)" } : undefined}
         asChild
       >
-        <NextLink href="#">Connect with devs</NextLink>
+        <NextLink href="#">{t("connectWithDevs")}</NextLink>
       </Button>
     </Flex>
   );
 }
 
 export function Hero(props: LandingActionsProps) {
+  const t = useTranslations("landing");
   return (
     <Box
       as="section"
@@ -113,11 +116,10 @@ export function Hero(props: LandingActionsProps) {
           fontWeight="semibold"
           maxW="56rem"
         >
-          Connect with fellow developers worldwide
+          {t("heroTitle")}
         </Heading>
         <Text mt={4} mb={8} fontSize={{ base: "md", md: "lg" }} color="rgba(238, 240, 250, 0.8)" maxW="42rem">
-          Create a developer profile/portfolio, share posts and get help from other developers in a focused
-          engineering ecosystem.
+          {t("heroSubtitle")}
         </Text>
 
         <LandingActions {...props} />
@@ -129,6 +131,7 @@ export function Hero(props: LandingActionsProps) {
 }
 
 function ProfilePreview() {
+  const t = useTranslations("landing");
   return (
     <Box
       w="full"
@@ -188,15 +191,15 @@ function ProfilePreview() {
                 <Heading as="h3" size="md" truncate>
                   John Doe
                 </Heading>
-                <Box as={LuBadgeCheck} color="primary.solid" boxSize={4} aria-label="Verified" />
+                <Box as={LuBadgeCheck} color="primary.solid" boxSize={4} aria-label={t("verified")} />
               </Flex>
               <Text fontSize="sm" color="muted" truncate>
-                Staff Systems Engineer at Vektor Labs
+                {t("previewRole")}
               </Text>
               <Flex align="center" gap={3} mt={1} wrap="wrap" fontSize="xs" color="muted">
                 <Flex align="center" gap={1}>
                   <Box as={LuMapPin} boxSize={3} />
-                  Berlin, Germany
+                  {t("previewLocation")}
                 </Flex>
                 <Flex align="center" gap={1} color="primary.fg">
                   <Box as={LuTerminal} boxSize={3} />
@@ -207,11 +210,11 @@ function ProfilePreview() {
           </Flex>
 
           <Flex align="center" gap={4} bg="bg.subtle" px={4} py={2} borderRadius="lg" flexShrink={0}>
-            <Stat value="142" label="Posts" />
+            <Stat value="142" label={t("stats.posts")} />
             <Box h={6} w="1px" bg="border" />
-            <Stat value="3.4k" label="Followers" />
+            <Stat value="3.4k" label={t("stats.followers")} />
             <Box h={6} w="1px" bg="border" />
-            <Stat value="98%" label="Help Rate" color="orange.fg" />
+            <Stat value="98%" label={t("stats.helpRate")} color="orange.fg" />
           </Flex>
         </Flex>
 
@@ -227,7 +230,7 @@ function ProfilePreview() {
         >
           <Flex align="center" gap={2} wrap="wrap">
             <Text fontSize="xs" color="muted" mr={1}>
-              Core Tech:
+              {t("coreTech")}
             </Text>
             <Skill label="TypeScript" bg="blue.subtle" color="blue.fg" />
             <Skill label="React" bg="primary.subtle" color="primary.fg" />
@@ -237,7 +240,7 @@ function ProfilePreview() {
           </Flex>
           <Flex align="center" gap={2} color="muted">
             <Text fontSize="xs" fontWeight="medium">
-              2024 Activity:
+              {t("activity")}
             </Text>
             <Box color="primary.solid" aria-hidden>
               <svg viewBox="0 0 128 24" width="128" height="24" fill="none">
@@ -280,51 +283,33 @@ function Skill({ label, bg, color }: { label: string; bg: string; color: string 
 }
 
 const PILLARS = [
-  {
-    icon: LuUser,
-    tint: "primary",
-    title: "Create Developer Profile",
-    body: "Showcase your tech stack, GitHub repositories, bio, and experience credentials with automatic stats aggregation.",
-    link: "Explore profile features",
-  },
-  {
-    icon: LuMessageSquare,
-    tint: "orange",
-    title: "Share Knowledge & Posts",
-    body: "Engage in technical discussions, code benchmarks, and architectural reviews with an active global community.",
-    link: "Browse community feed",
-  },
-  {
-    icon: LuSearch,
-    tint: "teal",
-    title: "Discover & Network",
-    body: "Search developers by real skills (TypeScript, Go, React, Rust, Python) and find collaborators or peers nearby.",
-    link: "View directory",
-  },
+  { icon: LuUser, tint: "primary", key: "profile" },
+  { icon: LuMessageSquare, tint: "orange", key: "posts" },
+  { icon: LuSearch, tint: "teal", key: "discover" },
 ] as const;
 
 export function Pillars() {
+  const t = useTranslations("landing");
   return (
     <Box as="section" id="features" py={{ base: 14, md: 20 }} scrollMarginTop={20}>
       <Flex direction={{ base: "column", md: "row" }} align={{ md: "end" }} justify="space-between" gap={4} mb={10}>
         <Box>
           <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.08em" color="primary.fg" fontWeight="semibold">
-            Engineering First
+            {t("pillars.eyebrow")}
           </Text>
           <Heading as="h2" textStyle="headline-lg" mt={1}>
-            Built for developers, by developers
+            {t("pillars.title")}
           </Heading>
         </Box>
         <Text fontSize="sm" color="muted" maxW="28rem">
-          DevConnector strips away corporate recruiter noise and gives you a clean space to showcase proof of work and
-          collaborate.
+          {t("pillars.description")}
         </Text>
       </Flex>
 
       <SimpleGrid columns={{ base: 1, md: 3 }} gap={5}>
         {PILLARS.map((pillar) => (
           <Flex
-            key={pillar.title}
+            key={pillar.key}
             direction="column"
             justify="space-between"
             p={{ base: 6, md: 8 }}
@@ -346,14 +331,14 @@ export function Pillars() {
                 <Box as={pillar.icon} boxSize={6} />
               </Flex>
               <Heading as="h3" textStyle="headline-sm" mb={2}>
-                {pillar.title}
+                {t(`pillars.${pillar.key}.title`)}
               </Heading>
               <Text fontSize="sm" color="muted">
-                {pillar.body}
+                {t(`pillars.${pillar.key}.body`)}
               </Text>
             </Box>
             <Flex align="center" gap={1} mt={5} pt={4} color={`${pillar.tint}.fg`} fontSize="sm" fontWeight="medium">
-              {pillar.link}
+              {t(`pillars.${pillar.key}.link`)}
               <Box as={LuArrowRight} boxSize={4} />
             </Flex>
           </Flex>
@@ -363,19 +348,13 @@ export function Pillars() {
   );
 }
 
-const CHECKS = [
-  "Syntax-highlighted markdown code snippets",
-  "Direct GitHub repository synchronization",
-  "Filter by verified experience level & technology",
-];
+const CHECK_KEYS = ["checks.syntax", "checks.github", "checks.filter"] as const;
 
 const DISCUSSIONS = [
   {
     initials: "MK",
     name: "Marcus Keller",
-    time: "14m ago",
-    tag: "Go / Microservices",
-    title: "Optimizing goroutine pool sizes under high-throughput gRPC loads",
+    discussionKey: "discussions.first",
     likes: 28,
     replies: 14,
     solved: true,
@@ -383,54 +362,55 @@ const DISCUSSIONS = [
   {
     initials: "SR",
     name: "Sanya Rao",
-    time: "1h ago",
-    tag: "React 19 / Next.js",
-    title: "Server actions vs Route Handlers: Latency comparisons in edge runtime",
+    discussionKey: "discussions.second",
     likes: 45,
     replies: 32,
     solved: false,
   },
-];
+] as const;
 
 export function CommunityPreview() {
+  const t = useTranslations("landing");
   return (
     <Box as="section" py={{ base: 14, md: 20 }} borderTopWidth="1px" borderColor="border.muted">
       <Box bg="bg.muted" borderRadius="2xl" p={{ base: 6, md: 10 }}>
         <Flex direction={{ base: "column", lg: "row" }} align="center" gap={{ base: 8, lg: 12 }}>
           <Box flex="1">
             <Text fontSize="xs" textTransform="uppercase" letterSpacing="0.08em" color="primary.fg" fontWeight="semibold">
-              Community Discussions
+              {t("community.eyebrow")}
             </Text>
             <Heading as="h2" textStyle="headline-lg" mt={1} mb={3}>
-              Real questions answered by verified peers
+              {t("community.title")}
             </Heading>
             <Text fontSize="sm" color="muted" mb={6}>
-              Skip surface-level answers. DevConnector discussions include code reproductions, executable snippets, and
-              peer-reviewed solutions.
+              {t("community.description")}
             </Text>
             <Flex direction="column" gap={3}>
-              {CHECKS.map((check) => (
-                <Flex key={check} align="center" gap={2} fontSize="sm" color="muted">
-                  <Flex
-                    align="center"
-                    justify="center"
-                    boxSize={5}
-                    flexShrink={0}
-                    borderRadius="full"
-                    bg="primary.subtle"
-                    color="primary.fg"
-                  >
-                    <Box as={LuCheck} boxSize={3} />
+              {CHECK_KEYS.map((checkKey) => {
+                const check = t(`community.${checkKey}`);
+                return (
+                  <Flex key={checkKey} align="center" gap={2} fontSize="sm" color="muted">
+                    <Flex
+                      align="center"
+                      justify="center"
+                      boxSize={5}
+                      flexShrink={0}
+                      borderRadius="full"
+                      bg="primary.subtle"
+                      color="primary.fg"
+                    >
+                      <Box as={LuCheck} boxSize={3} />
+                    </Flex>
+                    {check}
                   </Flex>
-                  {check}
-                </Flex>
-              ))}
+                );
+              })}
             </Flex>
           </Box>
 
           <Flex direction="column" gap={4} flex="1" w="full">
             {DISCUSSIONS.map((discussion) => (
-              <Box key={discussion.title} bg="bg.panel" borderWidth="1px" borderColor="border.muted" borderRadius="lg" p={5}>
+              <Box key={discussion.discussionKey} bg="bg.panel" borderWidth="1px" borderColor="border.muted" borderRadius="lg" p={5}>
                 <Flex align="center" justify="space-between" gap={2} mb={3} wrap="wrap">
                   <Flex align="center" gap={2} minW={0}>
                     <Flex
@@ -450,7 +430,7 @@ export function CommunityPreview() {
                       {discussion.name}
                     </Text>
                     <Text fontSize="xs" color="muted" flexShrink={0}>
-                      · {discussion.time}
+                      · {t(`community.${discussion.discussionKey}.time`)}
                     </Text>
                   </Flex>
                   <Box
@@ -463,12 +443,12 @@ export function CommunityPreview() {
                     fontSize="xs"
                     whiteSpace="nowrap"
                   >
-                    {discussion.tag}
+                    {t(`community.${discussion.discussionKey}.tag`)}
                   </Box>
                 </Flex>
 
                 <Text fontSize="sm" fontWeight="medium" mb={3}>
-                  {discussion.title}
+                  {t(`community.${discussion.discussionKey}.title`)}
                 </Text>
 
                 <Flex align="center" gap={4} fontSize="xs" color="muted">
@@ -478,11 +458,11 @@ export function CommunityPreview() {
                   </Flex>
                   <Flex align="center" gap={1}>
                     <Box as={LuMessageSquare} boxSize={3.5} />
-                    {discussion.replies} replies
+                    {t("community.replies", { count: discussion.replies })}
                   </Flex>
                   {discussion.solved && (
                     <Box as="span" ml="auto" px={2} py={0.5} borderRadius="sm" bg="green.subtle" color="green.fg" fontWeight="medium">
-                      Solved
+                      {t("community.solved")}
                     </Box>
                   )}
                 </Flex>
@@ -496,14 +476,14 @@ export function CommunityPreview() {
 }
 
 export function FinalCta(props: LandingActionsProps) {
+  const t = useTranslations("landing");
   return (
     <Box as="section" py={{ base: 16, md: 20 }} borderTopWidth="1px" borderColor="border.muted" textAlign="center">
       <Heading as="h2" textStyle="headline-lg" mb={3}>
-        Ready to showcase your engineering journey?
+        {t("final.title")}
       </Heading>
       <Text fontSize="sm" color="muted" maxW="36rem" mx="auto" mb={8}>
-        Join thousands of software engineers who share portfolios, discuss technical challenges, and build professional
-        connections daily.
+        {t("final.description")}
       </Text>
       <LandingActions {...props} onDark={false} />
     </Box>

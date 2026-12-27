@@ -23,5 +23,70 @@
   },
   "footer": {
     "tagline": "DevConnector, an internal developer community"
+  },
+  "landing": {
+    "openDashboard": "Open dashboard",
+    "signUp": "Sign up",
+    "connectWithDevs": "Connect with devs",
+    "heroTitle": "Connect with fellow developers worldwide",
+    "heroSubtitle": "Create a developer profile/portfolio, share posts and get help from other developers in a focused engineering ecosystem.",
+    "verified": "Verified",
+    "previewRole": "Staff Systems Engineer at Vektor Labs",
+    "previewLocation": "Berlin, Germany",
+    "stats": {
+      "posts": "Posts",
+      "followers": "Followers",
+      "helpRate": "Help Rate"
+    },
+    "coreTech": "Core Tech:",
+    "activity": "2024 Activity:",
+    "pillars": {
+      "eyebrow": "Engineering First",
+      "title": "Built for developers, by developers",
+      "description": "DevConnector strips away corporate recruiter noise and gives you a clean space to showcase proof of work and collaborate.",
+      "profile": {
+        "title": "Create Developer Profile",
+        "body": "Showcase your tech stack, GitHub repositories, bio, and experience credentials with automatic stats aggregation.",
+        "link": "Explore profile features"
+      },
+      "posts": {
+        "title": "Share Knowledge & Posts",
+        "body": "Engage in technical discussions, code benchmarks, and architectural reviews with an active global community.",
+        "link": "Browse community feed"
+      },
+      "discover": {
+        "title": "Discover & Network",
+        "body": "Search developers by real skills (TypeScript, Go, React, Rust, Python) and find collaborators or peers nearby.",
+        "link": "View directory"
+      }
+    },
+    "community": {
+      "eyebrow": "Community Discussions",
+      "title": "Real questions answered by verified peers",
+      "description": "Skip surface-level answers. DevConnector discussions include code reproductions, executable snippets, and peer-reviewed solutions.",
+      "replies": "{count} replies",
+      "solved": "Solved",
+      "checks": {
+        "syntax": "Syntax-highlighted markdown code snippets",
+        "github": "Direct GitHub repository synchronization",
+        "filter": "Filter by verified experience level & technology"
+      },
+      "discussions": {
+        "first": {
+          "time": "14m ago",
+          "tag": "Go / Microservices",
+          "title": "Optimizing goroutine pool sizes under high-throughput gRPC loads"
+        },
+        "second": {
+          "time": "1h ago",
+          "tag": "React 19 / Next.js",
+          "title": "Server actions vs Route Handlers: Latency comparisons in edge runtime"
+        }
+      }
+    },
+    "final": {
+      "title": "Ready to showcase your engineering journey?",
+      "description": "Join thousands of software engineers who share portfolios, discuss technical challenges, and build professional connections daily."
+    }
   }
 }
