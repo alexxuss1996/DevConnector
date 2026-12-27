@@ -14,7 +14,9 @@ export function SiteFooter() {
             DevConnector, an internal developer community
           </Text>
           <Flex gap={5} fontSize="sm">
+            <FooterLink href="#">Developers</FooterLink>
             <FooterLink href={loginHref("/")}>Sign in</FooterLink>
+            <FooterLink href="/register">Sign up</FooterLink>
           </Flex>
         </Flex>
       </Box>

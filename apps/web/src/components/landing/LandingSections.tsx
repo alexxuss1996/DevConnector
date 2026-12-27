@@ -19,8 +19,7 @@ const HERO_FG = "#eef0fa";
 
 /**
  * The `/` landing page, rebuilt from the Stitch "Landing Page (Uber Custom)"
- * screen. There is no register or directory route yet, so every call to action
- * goes to `/login` or the dashboard.
+ * screen.
  */
 export interface LandingActionsProps {
   signedIn: boolean;
@@ -37,8 +36,8 @@ export function LandingActions({ signedIn, isLoading, onDark = true }: LandingAc
   return (
     <Flex direction={{ base: "column", sm: "row" }} gap={3} justify="center" w={{ base: "full", sm: "auto" }}>
       <Button size="lg" colorPalette="blue" asChild>
-        <NextLink href={authed ? "/dashboard" : "/login"}>
-          {authed ? "Open dashboard" : "Sign in"}
+        <NextLink href={authed ? "/dashboard" : "/register"}>
+          {authed ? "Open dashboard" : "Sign up"}
         </NextLink>
       </Button>
       <Button
@@ -49,7 +48,7 @@ export function LandingActions({ signedIn, isLoading, onDark = true }: LandingAc
         _hover={onDark ? { bg: "rgba(255, 255, 255, 0.22)" } : undefined}
         asChild
       >
-        <NextLink href="#features">Explore features</NextLink>
+        <NextLink href="#">Connect with devs</NextLink>
       </Button>
     </Flex>
   );

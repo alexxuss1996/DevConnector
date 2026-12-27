@@ -1,6 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
+import { usePathname } from "next/navigation";
 import { Box, Flex, Link as ChakraLink, Skeleton, Text } from "@chakra-ui/react";
 
 import { Button } from "@/components/ui/button";
@@ -30,14 +31,19 @@ export function SiteHeader({ actions }: SiteHeaderProps) {
                 <Text fontWeight="semibold" fontSize="sm" color="blue.solid" letterSpacing="-0.01em">
                   {"</>"}
                 </Text>
-                <Text fontWeight="semibold" fontSize="sm" letterSpacing="-0.01em">
+                <Text
+                  fontWeight="semibold"
+                  fontSize="sm"
+                  letterSpacing="-0.01em"
+                  display={{ base: "none", sm: "inline" }}
+                >
                   DevConnector
                 </Text>
               </Flex>
             </NextLink>
           </ChakraLink>
 
-          <Flex align="center" gap={{ base: 2, md: 3 }}>
+          <Flex align="center" gap={{ base: 2, md: 4, lg: 6 }}>
             {actions ?? <SessionActions />}
             {/* Own chrome rather than part of `actions`, so the switch appears
                 identically whether or not there is a session. */}
@@ -50,6 +56,7 @@ export function SiteHeader({ actions }: SiteHeaderProps) {
 }
 
 function SessionActions() {
+  const pathname = usePathname();
   const { data, error, isLoading } = useMyProfile({ retry: false });
   const logout = useLogoutMutation();
 
@@ -61,10 +68,36 @@ function SessionActions() {
   if (isLoading) return <Skeleton height="32px" width="80px" />;
 
   if (!signedIn) {
+    const onRegister = pathname === "/register";
     return (
-      <Button colorPalette="blue" size="sm" asChild>
-        <NextLink href={loginHref("/")}>Sign in</NextLink>
-      </Button>
+      <>
+        <ChakraLink
+          asChild
+          color="muted"
+          fontSize="sm"
+          fontWeight="medium"
+          textDecoration="none"
+          _hover={{ color: "fg", textDecoration: "none" }}
+        >
+          <NextLink href="#">Developers</NextLink>
+        </ChakraLink>
+        <Button
+          size="sm"
+          colorPalette={onRegister ? undefined : "blue"}
+          variant={onRegister ? "outline" : "solid"}
+          asChild
+        >
+          <NextLink href={loginHref("/")}>Sign in</NextLink>
+        </Button>
+        <Button
+          size="sm"
+          colorPalette={onRegister ? "blue" : undefined}
+          variant={onRegister ? "solid" : "outline"}
+          asChild
+        >
+          <NextLink href="/register">Sign up</NextLink>
+        </Button>
+      </>
     );
   }
 

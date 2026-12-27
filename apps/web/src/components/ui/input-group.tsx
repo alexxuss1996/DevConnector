@@ -45,7 +45,7 @@ export const InputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(
       React.Children.only<React.ReactElement<InputElementProps>>(children);
 
     return (
-      <Group ref={ref} {...rest}>
+      <Group ref={ref} w="full" {...rest}>
         {startAddon && (
           <InputAddon {...startAddonProps}>{startAddon}</InputAddon>
         )}

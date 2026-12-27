@@ -12,8 +12,12 @@ test("renders the landing page", async ({ page }) => {
       level: 1,
     }),
   ).toBeVisible();
-  await expect(main.getByRole("link", { name: "Sign in" }).first()).toHaveAttribute(
+  await expect(main.getByRole("link", { name: "Sign up" }).first()).toHaveAttribute(
     "href",
-    "/login",
+    "/register",
+  );
+  await expect(main.getByRole("link", { name: "Connect with devs" }).first()).toHaveAttribute(
+    "href",
+    "#",
   );
 });

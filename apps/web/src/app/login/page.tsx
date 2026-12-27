@@ -3,11 +3,19 @@
 import { Suspense, useState } from "react";
 import NextLink from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Box, Heading, Input, Text } from "@chakra-ui/react";
+import { Link as ChakraLink, Text, Input } from "@chakra-ui/react";
+import { LuArrowRight, LuMail } from "react-icons/lu";
 
-import { PageShell } from "@/components/shell/PageShell";
+import {
+  AuthDivider,
+  AuthScreen,
+  AuthTrustLine,
+} from "@/components/auth/AuthScreen";
+import { GoogleAuthButton } from "@/components/auth/GoogleAuthButton";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
+import { InputGroup } from "@/components/ui/input-group";
 import { PasswordInput } from "@/components/ui/password-input";
 import { ApiError } from "@/lib/api/client";
 import { safeNextPath } from "@/lib/auth-redirect";
@@ -35,54 +43,62 @@ function LoginForm() {
   }
 
   return (
-    <PageShell maxW="420px">
-      <Box
-        bg="bg.panel"
-        borderWidth="1px"
-        borderColor="border"
-        borderRadius="6px"
-        p={{ base: 5, md: 8 }}
-      >
-        <Heading as="h1" size="lg">
-          Sign in
-        </Heading>
-        <Text color="muted" fontSize="sm" mt={1} mb={6}>
-          Use your DevConnector account.
-        </Text>
+    <AuthScreen
+      badge="Secure access"
+      title="Sign in"
+      subtitle="Sign into your account"
+    >
+      <GoogleAuthButton label="Sign in with Google" />
+      <AuthDivider label="or sign in with email" />
 
-        <form onSubmit={onSubmit} style={{ display: "grid", gap: 16 }}>
-          <Field label="Email">
-            <Input name="email" type="email" required autoComplete="email" />
-          </Field>
-          <Field label="Password">
-            <PasswordInput
-              name="password"
+      <form onSubmit={onSubmit} style={{ display: "grid", gap: 16 }}>
+        <Field label="Email address" required>
+          <InputGroup startElement={<LuMail />}>
+            <Input
+              name="email"
+              type="email"
+              placeholder="name@company.com"
               required
-              minLength={8}
-              autoComplete="current-password"
+              autoComplete="email"
             />
-          </Field>
+          </InputGroup>
+        </Field>
 
-          {error && (
-            <Text role="alert" color="red.500" fontSize="sm">
-              {error}
-            </Text>
-          )}
+        <Field label="Password" required>
+          <PasswordInput
+            name="password"
+            required
+            minLength={8}
+            autoComplete="current-password"
+            placeholder="••••••••"
+          />
+        </Field>
 
-          <Button type="submit" colorPalette="blue" loading={login.isPending}>
-            Sign in
-          </Button>
-        </form>
+        {error && (
+          <Alert status="error" title="Invalid credentials">
+            {error}
+          </Alert>
+        )}
 
-        <Text mt={5} fontSize="sm" color="muted">
-          <NextLink href="/">Back home</NextLink>
-        </Text>
-      </Box>
-    </PageShell>
+        <Button type="submit" colorPalette="blue" loading={login.isPending}>
+          Sign in <LuArrowRight />
+        </Button>
+      </form>
+
+      <Text textAlign="center" fontSize="sm" color="muted">
+        Don&apos;t have an account?{" "}
+        <ChakraLink asChild color="primary.fg" fontWeight="semibold">
+          <NextLink href="/register">Sign up</NextLink>
+        </ChakraLink>
+      </Text>
+
+      <AuthTrustLine />
+    </AuthScreen>
   );
 }
 
 export default function LoginPage() {
+  // useSearchParams needs a Suspense boundary or the production build fails.
   return (
     <Suspense>
       <LoginForm />
