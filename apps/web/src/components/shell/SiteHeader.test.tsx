@@ -53,4 +53,15 @@ describe("SiteHeader", () => {
       container.remove();
     },
   );
+
+  it("shows Spanish navigation labels", async () => {
+    mocks.pathname = "/";
+    const { container, root } = await renderWithIntl(<SiteHeader />, "es");
+
+    expect(container.textContent).toContain("Iniciar sesión");
+    expect(container.textContent).toContain("Registrarse");
+
+    await act(async () => root.unmount());
+    container.remove();
+  });
 });

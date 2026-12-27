@@ -4,6 +4,24 @@
     "description": "Social network for developers"
   },
   "common": {
-    "language": "Language"
+    "language": "Language",
+    "loading": "Loading",
+    "somethingWentWrong": "Something went wrong",
+    "tryAgain": "Try again",
+    "reference": "Reference",
+    "developer": "Developer",
+    "backHome": "Back home",
+    "sessionCheckFailed": "Could not check your session. Try again."
+  },
+  "nav": {
+    "developers": "Developers",
+    "signIn": "Sign in",
+    "signUp": "Sign up",
+    "homeAria": "DevConnector home",
+    "signedIn": "Signed in",
+    "signOut": "Sign out"
+  },
+  "footer": {
+    "tagline": "DevConnector, an internal developer community"
   }
 }

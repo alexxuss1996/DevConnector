@@ -1,6 +1,7 @@
 "use client";
 
 import NextLink from "next/link";
+import { useTranslations } from "next-intl";
 import { Box, Flex, Link as ChakraLink, Skeleton, Text } from "@chakra-ui/react";
 
 import { Button } from "@/components/ui/button";
@@ -22,12 +23,13 @@ export interface SiteHeaderProps {
  * rather than crowding this row and forcing a second line on mobile.
  */
 export function SiteHeader({ actions }: SiteHeaderProps) {
+  const t = useTranslations("nav");
   return (
     <Box as="header">
       <Box maxW="1080px" mx="auto" px={{ base: 4, md: 6 }}>
         <Flex minH={14} align="center" justify="space-between" gap={4}>
           <ChakraLink asChild color="fg" textDecoration="none" _hover={{ textDecoration: "none" }}>
-            <Link href="/" aria-label="DevConnector home">
+            <Link href="/" aria-label={t("homeAria")}>
               <Flex align="center" gap={1}>
                 <Text fontWeight="semibold" fontSize="sm" color="blue.solid" letterSpacing="-0.01em">
                   {"</>"}
@@ -58,6 +60,7 @@ export function SiteHeader({ actions }: SiteHeaderProps) {
 }
 
 function SessionActions() {
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const { data, error, isLoading } = useMyProfile({ retry: false });
   const logout = useLogoutMutation();
@@ -81,7 +84,7 @@ function SessionActions() {
           textDecoration="none"
           _hover={{ color: "fg", textDecoration: "none" }}
         >
-          <NextLink href="#">Developers</NextLink>
+          <NextLink href="#">{t("developers")}</NextLink>
         </ChakraLink>
         <Button
           size="sm"
@@ -89,7 +92,7 @@ function SessionActions() {
           variant={onRegister ? "outline" : "solid"}
           asChild
         >
-          <Link href={loginHref("/")}>Sign in</Link>
+          <Link href={loginHref("/")}>{t("signIn")}</Link>
         </Button>
         <Button
           size="sm"
@@ -97,7 +100,7 @@ function SessionActions() {
           variant={onRegister ? "solid" : "outline"}
           asChild
         >
-          <Link href="/register">Sign up</Link>
+          <Link href="/register">{t("signUp")}</Link>
         </Button>
       </>
     );
@@ -106,7 +109,7 @@ function SessionActions() {
   return (
     <>
       <Text fontSize="sm" color="muted" truncate>
-        {data?.profile.userId.name ?? "Signed in"}
+        {data?.profile.userId.name ?? t("signedIn")}
       </Text>
       <Button
         size="sm"
@@ -118,7 +121,7 @@ function SessionActions() {
           })
         }
       >
-        Sign out
+        {t("signOut")}
       </Button>
     </>
   );

@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 import { SkeletonText } from "@/components/ui/skeleton";
 
 /**
@@ -5,8 +7,9 @@ import { SkeletonText } from "@/components/ui/skeleton";
  * the wait to a screen reader — a bare skeleton is decoration.
  */
 export default function Loading() {
+  const t = useTranslations("common");
   return (
-    <div role="status" aria-label="Loading">
+    <div role="status" aria-label={t("loading")}>
       <SkeletonText noOfLines={3} />
     </div>
   );

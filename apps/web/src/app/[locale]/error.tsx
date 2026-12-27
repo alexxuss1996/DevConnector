@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api/client";
@@ -17,6 +18,8 @@ export default function RouteError({
   error: Error & { digest?: string };
   retry: () => void;
 }) {
+  const t = useTranslations("common");
+
   useEffect(() => {
     // No reporting service is wired up, so the console is the only sink. Drop
     // it and these failures are invisible.
@@ -39,14 +42,14 @@ export default function RouteError({
 
   return (
     <div role="alert">
-      <h1>Something went wrong</h1>
+      <h1>{t("somethingWentWrong")}</h1>
       <p>{error.message}</p>
       {reference && (
         <p>
-          Reference: <code>{reference}</code>
+          {t("reference")}: <code>{reference}</code>
         </p>
       )}
-      <Button onClick={() => retry()}>Try again</Button>
+      <Button onClick={() => retry()}>{t("tryAgain")}</Button>
     </div>
   );
 }

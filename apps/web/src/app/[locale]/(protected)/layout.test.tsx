@@ -31,8 +31,8 @@ vi.mock("@/lib/queries", () => ({
 import ProtectedLayout from "@/app/[locale]/(protected)/layout";
 import { renderWithIntl } from "@/test/render";
 
-async function render(node: React.ReactNode) {
-  return renderWithIntl(node);
+async function render(node: React.ReactNode, locale: "en" | "es" | "uk" = "en") {
+  return renderWithIntl(node, locale);
 }
 
 beforeEach(() => {
@@ -118,6 +118,25 @@ describe("ProtectedLayout", () => {
     expect(mocks.replace).not.toHaveBeenCalled();
     expect(container.querySelector('[data-testid="protected-children"]')).toBeNull();
     expect(container.textContent).toMatch(/something went wrong/i);
+
+    await act(async () => root.unmount());
+    container.remove();
+  });
+
+  it("translates the error state in Spanish", async () => {
+    mocks.myProfile = {
+      isLoading: false,
+      error: new ApiError(500, "INTERNAL_ERROR", "Boom"),
+    };
+
+    const { container, root } = await render(
+      <ProtectedLayout>
+        <div data-testid="protected-children">secret</div>
+      </ProtectedLayout>,
+      "es",
+    );
+
+    expect(container.textContent).toContain("Algo salió mal");
 
     await act(async () => root.unmount());
     container.remove();

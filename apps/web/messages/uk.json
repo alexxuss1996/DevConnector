@@ -4,6 +4,24 @@
     "description": "Соціальна мережа для розробників"
   },
   "common": {
-    "language": "Мова"
+    "language": "Мова",
+    "loading": "Завантаження",
+    "somethingWentWrong": "Щось пішло не так",
+    "tryAgain": "Спробувати ще раз",
+    "reference": "Посилання",
+    "developer": "Розробник",
+    "backHome": "Повернутися на головну",
+    "sessionCheckFailed": "Не вдалося перевірити сесію. Спробуйте ще раз."
+  },
+  "nav": {
+    "developers": "Розробники",
+    "signIn": "Увійти",
+    "signUp": "Зареєструватися",
+    "homeAria": "Головна DevConnector",
+    "signedIn": "Ви увійшли",
+    "signOut": "Вийти"
+  },
+  "footer": {
+    "tagline": "DevConnector — внутрішня спільнота розробників"
   }
 }

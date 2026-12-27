@@ -4,6 +4,24 @@
     "description": "Red social para desarrolladores"
   },
   "common": {
-    "language": "Idioma"
+    "language": "Idioma",
+    "loading": "Cargando",
+    "somethingWentWrong": "Algo salió mal",
+    "tryAgain": "Reintentar",
+    "reference": "Referencia",
+    "developer": "Desarrollador",
+    "backHome": "Volver al inicio",
+    "sessionCheckFailed": "No se pudo comprobar tu sesión. Inténtalo de nuevo."
+  },
+  "nav": {
+    "developers": "Desarrolladores",
+    "signIn": "Iniciar sesión",
+    "signUp": "Registrarse",
+    "homeAria": "Inicio de DevConnector",
+    "signedIn": "Sesión iniciada",
+    "signOut": "Cerrar sesión"
+  },
+  "footer": {
+    "tagline": "DevConnector, una comunidad interna de desarrolladores"
   }
 }

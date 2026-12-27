@@ -26,3 +26,13 @@ test("shows Developers, Sign in, and Sign up links", async () => {
   await act(async () => root.unmount());
   container.remove();
 });
+
+test("shows Ukrainian footer labels", async () => {
+  const { container, root } = await renderWithIntl(<SiteFooter />, "uk");
+
+  expect(container.textContent).toContain("Розробники");
+  expect(container.textContent).toContain("Увійти");
+
+  await act(async () => root.unmount());
+  container.remove();
+});

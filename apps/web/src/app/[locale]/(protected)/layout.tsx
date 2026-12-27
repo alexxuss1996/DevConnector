@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Text } from "@chakra-ui/react";
 
@@ -13,6 +14,7 @@ import { ApiError } from "@/lib/api/client";
 import { useMyProfile } from "@/lib/queries";
 
 function GuardInner({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -45,7 +47,7 @@ function GuardInner({ children }: { children: React.ReactNode }) {
       headerActions={
         data ? (
           <Text className="dc-mono" fontSize="xs" color="muted" truncate>
-            {data.profile.userId.name ?? "Developer"}
+            {data.profile.userId.name ?? t("developer")}
           </Text>
         ) : undefined
       }
@@ -61,8 +63,8 @@ function GuardInner({ children }: { children: React.ReactNode }) {
   if (error) {
     return shell(
       <EmptyState
-        title="Something went wrong"
-        description="Could not check your session. Try again."
+        title={t("somethingWentWrong")}
+        description={t("sessionCheckFailed")}
       />,
     );
   }
