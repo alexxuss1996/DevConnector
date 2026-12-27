@@ -22,7 +22,7 @@ vi.mock("@/lib/queries", () => ({
   useLogoutMutation: () => ({ mutate: vi.fn(), isPending: false }),
 }));
 
-import ProtectedLayout from "@/app/(protected)/layout";
+import ProtectedLayout from "@/app/[locale]/(protected)/layout";
 
 async function render(node: React.ReactNode) {
   (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

@@ -5,8 +5,8 @@ import { act } from "react";
 import { createRoot } from "react-dom/client";
 import { expect, test, vi } from "vitest";
 
-import RouteError from "@/app/error";
-import Loading from "@/app/loading";
+import RouteError from "@/app/[locale]/error";
+import Loading from "@/app/[locale]/loading";
 import { ApiError } from "@/lib/api/client";
 
 // Same harness as `ui-button.test.tsx`: a Chakra component needs
