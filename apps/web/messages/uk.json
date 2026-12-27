@@ -88,5 +88,51 @@
       "title": "Готові показати свій інженерний шлях?",
       "description": "Приєднуйтеся до тисяч інженерів-програмістів, які щодня діляться портфоліо, обговорюють технічні виклики та будують професійні зв’язки."
     }
+  },
+  "auth": {
+    "badgeSecureAccess": "Захищений доступ",
+    "signInTitle": "Увійти",
+    "signInSubtitle": "Увійдіть до свого акаунта",
+    "signInButton": "Увійти",
+    "googleSignIn": "Увійти через Google",
+    "emailDivider": "або увійдіть через електронну пошту",
+    "emailAddress": "Електронна пошта",
+    "emailPlaceholder": "name@company.com",
+    "password": "Пароль",
+    "passwordPlaceholder": "••••••••",
+    "invalidCredentials": "Невірні облікові дані",
+    "signInFailed": "Не вдалося увійти",
+    "noAccount": "Немає акаунта?",
+    "signUpLink": "Зареєструватися",
+    "signUpTitle": "Реєстрація",
+    "signUpSubtitle": "Створіть свій акаунт",
+    "googleSignUp": "Продовжити з Google",
+    "registerDivider": "або зареєструйтеся через електронну пошту",
+    "name": "Ім'я",
+    "namePlaceholder": "Alex Chen",
+    "registerEmailHelper": "Цей сайт використовує Gravatar, тож пошта Gravatar дасть вам зображення профілю.",
+    "emailPlaceholderSignUp": "alex@example.com",
+    "passwordHelper": "Мінімум {count} символів",
+    "passwordTooShort": "Пароль має містити щонайменше {count} символів",
+    "newPasswordPlaceholder": "Створіть пароль",
+    "strength": {
+      "weak": "Слабкий",
+      "fair": "Прийнятний",
+      "good": "Добрий",
+      "strong": "Надійний"
+    },
+    "strengthLabel": "Пароль: {strength}",
+    "confirmPassword": "Підтвердіть пароль",
+    "confirmPlaceholder": "Підтвердіть пароль",
+    "passwordsDoNotMatch": "Паролі не збігаються.",
+    "terms": "Я погоджуюся з Умовами використання та Політикою конфіденційності",
+    "register": "Реєстрація",
+    "registerFailed": "Не вдалося зареєструватися",
+    "hasAccount": "Уже маєте акаунт?",
+    "registerSignInLink": "Увійти",
+    "trust": {
+      "encrypted": "Зашифровані облікові дані",
+      "secure": "Безпечна сесія"
+    }
   }
 }

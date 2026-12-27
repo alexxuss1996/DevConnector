@@ -1,10 +1,11 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import { Link as ChakraLink, Text, Input } from "@chakra-ui/react";
 
 import { Link, useRouter } from "@/i18n/navigation";
-import { Link as ChakraLink, Text, Input } from "@chakra-ui/react";
 import { LuArrowRight, LuMail } from "react-icons/lu";
 
 import {
@@ -23,6 +24,7 @@ import { safeNextPath } from "@/lib/auth-redirect";
 import { useLoginMutation } from "@/lib/queries";
 
 function LoginForm() {
+  const t = useTranslations("auth");
   const router = useRouter();
   const next = safeNextPath(useSearchParams().get("next"));
   const login = useLoginMutation();
@@ -39,57 +41,57 @@ function LoginForm() {
       });
       router.replace(next);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Sign in failed");
+      setError(err instanceof ApiError ? err.message : t("signInFailed"));
     }
   }
 
   return (
     <AuthScreen
-      badge="Secure access"
-      title="Sign in"
-      subtitle="Sign into your account"
+      badge={t("badgeSecureAccess")}
+      title={t("signInTitle")}
+      subtitle={t("signInSubtitle")}
     >
-      <GoogleAuthButton label="Sign in with Google" />
-      <AuthDivider label="or sign in with email" />
+      <GoogleAuthButton label={t("googleSignIn")} />
+      <AuthDivider label={t("emailDivider")} />
 
       <form onSubmit={onSubmit} style={{ display: "grid", gap: 16 }}>
-        <Field label="Email address" required>
+        <Field label={t("emailAddress")} required>
           <InputGroup startElement={<LuMail />}>
             <Input
               name="email"
               type="email"
-              placeholder="name@company.com"
+              placeholder={t("emailPlaceholder")}
               required
               autoComplete="email"
             />
           </InputGroup>
         </Field>
 
-        <Field label="Password" required>
+        <Field label={t("password")} required>
           <PasswordInput
             name="password"
             required
             minLength={8}
             autoComplete="current-password"
-            placeholder="••••••••"
+            placeholder={t("passwordPlaceholder")}
           />
         </Field>
 
         {error && (
-          <Alert status="error" title="Invalid credentials">
+          <Alert status="error" title={t("invalidCredentials")}>
             {error}
           </Alert>
         )}
 
         <Button type="submit" colorPalette="blue" loading={login.isPending}>
-          Sign in <LuArrowRight />
+          {t("signInButton")} <LuArrowRight />
         </Button>
       </form>
 
       <Text textAlign="center" fontSize="sm" color="muted">
-        Don&apos;t have an account?{" "}
+        {t("noAccount")}{" "}
         <ChakraLink asChild color="primary.fg" fontWeight="semibold">
-          <Link href="/register">Sign up</Link>
+          <Link href="/register">{t("signUpLink")}</Link>
         </ChakraLink>
       </Text>
 

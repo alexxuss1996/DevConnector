@@ -88,5 +88,51 @@
       "title": "Ready to showcase your engineering journey?",
       "description": "Join thousands of software engineers who share portfolios, discuss technical challenges, and build professional connections daily."
     }
+  },
+  "auth": {
+    "badgeSecureAccess": "Secure access",
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Sign into your account",
+    "signInButton": "Sign in",
+    "googleSignIn": "Sign in with Google",
+    "emailDivider": "or sign in with email",
+    "emailAddress": "Email address",
+    "emailPlaceholder": "name@company.com",
+    "password": "Password",
+    "passwordPlaceholder": "••••••••",
+    "invalidCredentials": "Invalid credentials",
+    "signInFailed": "Sign in failed",
+    "noAccount": "Don't have an account?",
+    "signUpLink": "Sign up",
+    "signUpTitle": "Sign up",
+    "signUpSubtitle": "Create your account",
+    "googleSignUp": "Continue with Google",
+    "registerDivider": "or register with email",
+    "name": "Name",
+    "namePlaceholder": "Alex Chen",
+    "registerEmailHelper": "This site uses Gravatar, so a Gravatar email gets you a profile image.",
+    "emailPlaceholderSignUp": "alex@example.com",
+    "passwordHelper": "Minimum {count} characters",
+    "passwordTooShort": "Password must be at least {count} characters",
+    "newPasswordPlaceholder": "Create a password",
+    "strength": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "strengthLabel": "{strength} password",
+    "confirmPassword": "Confirm password",
+    "confirmPlaceholder": "Confirm your password",
+    "passwordsDoNotMatch": "Passwords do not match.",
+    "terms": "I agree to the Terms of Service and Privacy Policy",
+    "register": "Register",
+    "registerFailed": "Registration failed",
+    "hasAccount": "Already have an account?",
+    "registerSignInLink": "Sign in",
+    "trust": {
+      "encrypted": "Encrypted credentials",
+      "secure": "Secure session"
+    }
   }
 }

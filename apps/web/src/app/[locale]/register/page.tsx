@@ -1,10 +1,11 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
+import { Flex, Input, Link as ChakraLink, Text } from "@chakra-ui/react";
 
 import { Link, useRouter } from "@/i18n/navigation";
-import { Flex, Input, Link as ChakraLink, Text } from "@chakra-ui/react";
 import { LuArrowRight, LuMail } from "react-icons/lu";
 
 import {
@@ -36,9 +37,10 @@ function passwordStrength(value: string): number {
   return score;
 }
 
-const STRENGTH_LABELS = ["", "Weak", "Fair", "Good", "Strong"] as const;
+const STRENGTH_KEYS = ["", "weak", "fair", "good", "strong"] as const;
 
 function RegisterForm() {
+  const t = useTranslations("auth");
   const router = useRouter();
   const next = safeNextPath(useSearchParams().get("next"));
   const register = useRegisterMutation();
@@ -67,25 +69,25 @@ function RegisterForm() {
       // it forwards to `next` once the profile exists.
       router.replace(`/create-profile?next=${encodeURIComponent(next)}`);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Registration failed");
+      setError(err instanceof ApiError ? err.message : t("registerFailed"));
     }
   }
 
   return (
     <AuthScreen
-      badge="Secure access"
-      title="Sign up"
-      subtitle="Create your account"
+      badge={t("badgeSecureAccess")}
+      title={t("signUpTitle")}
+      subtitle={t("signUpSubtitle")}
       maxW="540px"
     >
-      <GoogleAuthButton label="Continue with Google" />
-      <AuthDivider label="or register with email" />
+      <GoogleAuthButton label={t("googleSignUp")} />
+      <AuthDivider label={t("registerDivider")} />
 
       <form onSubmit={onSubmit} style={{ display: "grid", gap: 16 }}>
-        <Field label="Name" required>
+        <Field label={t("name")} required>
           <Input
             name="name"
-            placeholder="Alex Chen"
+            placeholder={t("namePlaceholder")}
             required
             minLength={3}
             maxLength={30}
@@ -94,15 +96,15 @@ function RegisterForm() {
         </Field>
 
         <Field
-          label="Email address"
+          label={t("emailAddress")}
           required
-          helperText="This site uses Gravatar, so a Gravatar email gets you a profile image."
+          helperText={t("registerEmailHelper")}
         >
           <InputGroup startElement={<LuMail />}>
             <Input
               name="email"
               type="email"
-              placeholder="alex@example.com"
+              placeholder={t("emailPlaceholderSignUp")}
               required
               autoComplete="email"
             />
@@ -110,16 +112,22 @@ function RegisterForm() {
         </Field>
 
         <Field
-          label="Password"
+          label={t("password")}
           required
-          helperText={password ? `${STRENGTH_LABELS[strength]} password` : `Minimum ${MIN_PASSWORD} characters`}
+          helperText={
+            password
+              ? t("strengthLabel", {
+                  strength: t(`strength.${STRENGTH_KEYS[strength]}`),
+                })
+              : t("passwordHelper", { count: MIN_PASSWORD })
+          }
         >
           <PasswordInput
             name="password"
             required
             minLength={MIN_PASSWORD}
             autoComplete="new-password"
-            placeholder="Create a password"
+            placeholder={t("newPasswordPlaceholder")}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
           />
@@ -127,28 +135,28 @@ function RegisterForm() {
         </Field>
 
         <Field
-          label="Confirm password"
+          label={t("confirmPassword")}
           required
           invalid={mismatch}
-          errorText={mismatch ? "Passwords do not match." : undefined}
+          errorText={mismatch ? t("passwordsDoNotMatch") : undefined}
         >
           <PasswordInput
             name="password2"
             required
             minLength={MIN_PASSWORD}
             autoComplete="new-password"
-            placeholder="Confirm your password"
+            placeholder={t("confirmPlaceholder")}
             value={confirm}
             onChange={(event) => setConfirm(event.target.value)}
           />
         </Field>
 
         <Checkbox required name="terms">
-          I agree to the Terms of Service and Privacy Policy
+          {t("terms")}
         </Checkbox>
 
         {error && (
-          <Alert status="error" title="Registration failed">
+          <Alert status="error" title={t("registerFailed")}>
             {error}
           </Alert>
         )}
@@ -159,14 +167,14 @@ function RegisterForm() {
           loading={register.isPending}
           disabled={mismatch}
         >
-          Register <LuArrowRight />
+          {t("register")} <LuArrowRight />
         </Button>
       </form>
 
       <Text textAlign="center" fontSize="sm" color="muted">
-        Already have an account?{" "}
+        {t("hasAccount")}{" "}
         <ChakraLink asChild color="primary.fg" fontWeight="semibold">
-          <Link href="/login">Sign in</Link>
+          <Link href="/login">{t("registerSignInLink")}</Link>
         </ChakraLink>
       </Text>
 

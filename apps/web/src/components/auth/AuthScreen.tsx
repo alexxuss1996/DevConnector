@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { Box, Flex, Heading, Text } from "@chakra-ui/react";
 
 import { PageShell } from "@/components/shell/PageShell";
@@ -85,13 +86,14 @@ export function AuthDivider({ label }: { label: string }) {
 
 /** Micro-trust line shared by the Stitch auth screens. */
 export function AuthTrustLine() {
+  const t = useTranslations("auth");
   return (
     <Flex justify="center" gap={3} textStyle="label-sm" color="muted">
-      <Text as="span">Encrypted credentials</Text>
+      <Text as="span">{t("trust.encrypted")}</Text>
       <Text as="span" aria-hidden>
         •
       </Text>
-      <Text as="span">Secure session</Text>
+      <Text as="span">{t("trust.secure")}</Text>
     </Flex>
   );
 }

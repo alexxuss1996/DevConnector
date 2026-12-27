@@ -88,5 +88,51 @@
       "title": "¿Listo para mostrar tu trayectoria en ingeniería?",
       "description": "Únete a miles de ingenieros de software que comparten portafolios, debaten retos técnicos y crean conexiones profesionales a diario."
     }
+  },
+  "auth": {
+    "badgeSecureAccess": "Acceso seguro",
+    "signInTitle": "Iniciar sesión",
+    "signInSubtitle": "Inicia sesión en tu cuenta",
+    "signInButton": "Iniciar sesión",
+    "googleSignIn": "Iniciar sesión con Google",
+    "emailDivider": "o inicia sesión con correo electrónico",
+    "emailAddress": "Correo electrónico",
+    "emailPlaceholder": "name@company.com",
+    "password": "Contraseña",
+    "passwordPlaceholder": "••••••••",
+    "invalidCredentials": "Credenciales no válidas",
+    "signInFailed": "Error al iniciar sesión",
+    "noAccount": "¿No tienes cuenta?",
+    "signUpLink": "Registrarse",
+    "signUpTitle": "Crear cuenta",
+    "signUpSubtitle": "Crea tu cuenta",
+    "googleSignUp": "Continuar con Google",
+    "registerDivider": "o regístrate con correo electrónico",
+    "name": "Nombre",
+    "namePlaceholder": "Alex Chen",
+    "registerEmailHelper": "Este sitio usa Gravatar, así que un correo de Gravatar te da una imagen de perfil.",
+    "emailPlaceholderSignUp": "alex@example.com",
+    "passwordHelper": "{count} caracteres como mínimo",
+    "passwordTooShort": "La contraseña debe tener al menos {count} caracteres",
+    "newPasswordPlaceholder": "Crea una contraseña",
+    "strength": {
+      "weak": "Débil",
+      "fair": "Aceptable",
+      "good": "Buena",
+      "strong": "Fuerte"
+    },
+    "strengthLabel": "Contraseña {strength}",
+    "confirmPassword": "Confirmar contraseña",
+    "confirmPlaceholder": "Confirma tu contraseña",
+    "passwordsDoNotMatch": "Las contraseñas no coinciden.",
+    "terms": "Acepto los Términos del servicio y la Política de privacidad",
+    "register": "Registrarse",
+    "registerFailed": "Error al registrarse",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "registerSignInLink": "Inicia sesión",
+    "trust": {
+      "encrypted": "Credenciales cifradas",
+      "secure": "Sesión segura"
+    }
   }
 }
