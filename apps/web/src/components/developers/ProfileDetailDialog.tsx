@@ -13,11 +13,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tag } from "@/components/ui/tag";
 import { ApiError } from "@/lib/api/client";
 import { useProfileById } from "@/lib/queries";
+import { isValidObjectId } from "@/lib/validation";
 
-const OBJECT_ID_RE = /^[0-9a-fA-F]{24}$/;
-
-export function ProfileDetailDialog({ userId, onClose }: { userId: string; onClose: () => void }) {
-  const isValidId = OBJECT_ID_RE.test(userId);
+export function ProfileDetailDialog({
+  userId,
+  onClose,
+}: {
+  userId: string;
+  onClose: () => void;
+}) {
+  const isValidId = isValidObjectId(userId);
   const query = useProfileById({ id: userId }, { enabled: isValidId && userId !== "" });
 
   return (

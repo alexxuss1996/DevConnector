@@ -3,7 +3,7 @@
 import { Box } from "@chakra-ui/react";
 
 import { PageShell } from "@/components/shell/PageShell";
-import { CommunityPreview, FinalCta, Hero, Pillars } from "@/components/landing/LandingSections";
+import { CommunityPreview, FinalCta, Hero, Pillars } from "@/components/landing";
 import { ApiError } from "@/lib/api/client";
 import { useMyProfile } from "@/lib/queries";
 

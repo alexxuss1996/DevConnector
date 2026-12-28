@@ -16,7 +16,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-import { AuthTrustLine } from "@/components/auth/AuthScreen";
+import { AuthTrustLine } from "@/components/auth";
 import { renderWithIntl } from "@/test/render";
 
 describe("AuthTrustLine", () => {

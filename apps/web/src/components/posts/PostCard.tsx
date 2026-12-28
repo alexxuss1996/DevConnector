@@ -5,7 +5,7 @@ import { Box, Flex, Text } from "@chakra-ui/react";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { toaster } from "@/components/ui/toaster";
-import { ApiError } from "@/lib/api/client";
+import { apiErrorDescription } from "@/lib/api/errors";
 import { useUnauthorizedRedirect } from "@/lib/auth-redirect";
 import {
   useDeletePostMutation,
@@ -13,14 +13,6 @@ import {
   useMyProfile,
   useUnlikePostMutation,
 } from "@/lib/queries";
-
-function errorDescription(err: unknown, fallback: string) {
-  return err instanceof ApiError && err.requestId
-    ? `${err.message} (request ${err.requestId})`
-    : err instanceof Error
-      ? err.message
-      : fallback;
-}
 
 export function PostCard({ post, onOpen }: { post: Post; onOpen: (id: string) => void }) {
   const likePost = useLikePostMutation();
@@ -38,7 +30,7 @@ export function PostCard({ post, onOpen }: { post: Post; onOpen: (id: string) =>
       else await likePost.mutateAsync({ id: post._id });
     } catch (err) {
       if (redirectIfExpired(err)) return;
-      toaster.create({ title: "Could not update like", description: errorDescription(err, "Try again"), type: "error" });
+      toaster.create({ title: "Could not update like", description: apiErrorDescription(err, "Try again"), type: "error" });
     }
   };
 
@@ -47,7 +39,7 @@ export function PostCard({ post, onOpen }: { post: Post; onOpen: (id: string) =>
       await deletePost.mutateAsync({ id: post._id });
     } catch (err) {
       if (redirectIfExpired(err)) return;
-      toaster.create({ title: "Could not delete post", description: errorDescription(err, "Try again"), type: "error" });
+      toaster.create({ title: "Could not delete post", description: apiErrorDescription(err, "Try again"), type: "error" });
     }
   };
 

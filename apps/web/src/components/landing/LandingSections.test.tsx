@@ -10,10 +10,10 @@ vi.mock("@/i18n/navigation", () => ({
   ),
 }));
 
-import { Hero } from "@/components/landing/LandingSections";
+import { Hero } from "@/components/landing";
 import { renderWithIntl } from "@/test/render";
 
-describe("LandingSections", () => {
+describe("landing", () => {
   it("renders the hero in Spanish", async () => {
     const { container, root } = await renderWithIntl(
       <Hero signedIn={false} isLoading={false} />,

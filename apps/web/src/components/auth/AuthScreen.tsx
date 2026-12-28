@@ -1,4 +1,3 @@
-import { useTranslations } from "next-intl";
 import { Box, Flex, Heading, Text } from "@chakra-ui/react";
 
 import { PageShell } from "@/components/shell/PageShell";
@@ -62,38 +61,5 @@ export function AuthScreen({
         {children}
       </Box>
     </PageShell>
-  );
-}
-
-/** Hairline rule with an uppercase label, between the social and email forms. */
-export function AuthDivider({ label }: { label: string }) {
-  return (
-    <Flex align="center" gap={3}>
-      <Box flex="1" h="1px" bg="border.muted" />
-      <Text
-        textStyle="label-sm"
-        textTransform="uppercase"
-        letterSpacing="wider"
-        color="muted"
-        whiteSpace="nowrap"
-      >
-        {label}
-      </Text>
-      <Box flex="1" h="1px" bg="border.muted" />
-    </Flex>
-  );
-}
-
-/** Micro-trust line shared by the Stitch auth screens. */
-export function AuthTrustLine() {
-  const t = useTranslations("auth");
-  return (
-    <Flex justify="center" gap={3} textStyle="label-sm" color="muted">
-      <Text as="span">{t("trust.encrypted")}</Text>
-      <Text as="span" aria-hidden>
-        •
-      </Text>
-      <Text as="span">{t("trust.secure")}</Text>
-    </Flex>
   );
 }

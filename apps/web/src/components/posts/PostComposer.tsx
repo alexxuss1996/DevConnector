@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { toaster } from "@/components/ui/toaster";
-import { ApiError } from "@/lib/api/client";
+import { apiErrorDescription } from "@/lib/api/errors";
 import { useUnauthorizedRedirect } from "@/lib/auth-redirect";
 import { useCreatePostMutation } from "@/lib/queries";
 
@@ -30,13 +30,11 @@ export function PostComposer({ onCreated }: { onCreated?: () => void }) {
       onCreated?.();
     } catch (err) {
       if (redirectIfExpired(err)) return;
-      const description =
-        err instanceof ApiError && err.requestId
-          ? `${err.message} (request ${err.requestId})`
-          : err instanceof Error
-            ? err.message
-            : "Could not create post";
-      toaster.create({ title: "Could not create post", description, type: "error" });
+      toaster.create({
+        title: "Could not create post",
+        description: apiErrorDescription(err, "Could not create post"),
+        type: "error",
+      });
     }
   };
 
