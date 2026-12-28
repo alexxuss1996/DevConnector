@@ -44,7 +44,7 @@ describe("SiteHeader", () => {
       const links = [...container.querySelectorAll("a")];
       expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
         ["</>DevConnector", "/"],
-        ["Developers", "#"],
+        ["Developers", "/developers"],
         ["Sign in", "/login?next=%2F"],
         ["Sign up", "/register"],
       ]);

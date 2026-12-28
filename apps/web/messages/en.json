@@ -198,5 +198,24 @@
     "signedInAs": "Signed in as {name}.",
     "developerFallback": "a developer",
     "noProfile": "Signed in. No profile created yet."
+  },
+  "developers": {
+    "eyebrow": "Global Network",
+    "title": "Developers",
+    "subtitle": "Browse and connect with developers worldwide",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Search name, status, company, location or skill…",
+    "sortLabel": "Sort",
+    "sortRecent": "Most Recent",
+    "sortAlphabetical": "Alphabetical",
+    "skillLabel": "Skills:",
+    "skillAll": "All",
+    "showing": "Showing {count} of {total} profiles",
+    "clearFilters": "Clear filters",
+    "emptyTitle": "No developers found matching your criteria",
+    "emptyDescription": "We couldn't find any developer profiles matching your selected filters or search terms. Try broadening your search or removing filters.",
+    "errorTitle": "Something went wrong",
+    "errorDescription": "Could not load developer profiles. Try again.",
+    "viewProfile": "View Profile"
   }
 }

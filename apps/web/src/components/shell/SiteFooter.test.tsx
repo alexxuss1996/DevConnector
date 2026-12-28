@@ -18,7 +18,7 @@ test("shows Developers, Sign in, and Sign up links", async () => {
 
   const links = [...container.querySelectorAll("a")];
   expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
-    ["Developers", "#"],
+    ["Developers", "/developers"],
     ["Sign in", "/login?next=%2F"],
     ["Sign up", "/register"],
   ]);

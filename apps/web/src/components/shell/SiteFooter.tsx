@@ -18,7 +18,7 @@ export function SiteFooter() {
             {t("tagline")}
           </Text>
           <Flex gap={5} fontSize="sm">
-            <FooterLink href="#">{nav("developers")}</FooterLink>
+            <FooterLink href="/developers">{nav("developers")}</FooterLink>
             <FooterLink href={loginHref("/")}>{nav("signIn")}</FooterLink>
             <FooterLink href="/register">{nav("signUp")}</FooterLink>
           </Flex>

@@ -198,5 +198,24 @@
     "signedInAs": "Sesión iniciada como {name}.",
     "developerFallback": "un desarrollador",
     "noProfile": "Sesión iniciada. Aún no has creado un perfil."
+  },
+  "developers": {
+    "eyebrow": "Red global",
+    "title": "Desarrolladores",
+    "subtitle": "Explora y conecta con desarrolladores de todo el mundo",
+    "searchLabel": "Buscar",
+    "searchPlaceholder": "Busca por nombre, estado, empresa, ubicación o habilidad…",
+    "sortLabel": "Ordenar",
+    "sortRecent": "Más recientes",
+    "sortAlphabetical": "Alfabético",
+    "skillLabel": "Habilidades:",
+    "skillAll": "Todos",
+    "showing": "Mostrando {count} de {total} perfiles",
+    "clearFilters": "Borrar filtros",
+    "emptyTitle": "No se encontraron desarrolladores con esos criterios",
+    "emptyDescription": "No encontramos perfiles que coincidan con los filtros o la búsqueda seleccionados. Prueba ampliar la búsqueda o quitar filtros.",
+    "errorTitle": "Algo salió mal",
+    "errorDescription": "No se pudieron cargar los perfiles de desarrolladores. Inténtalo de nuevo.",
+    "viewProfile": "Ver perfil"
   }
 }

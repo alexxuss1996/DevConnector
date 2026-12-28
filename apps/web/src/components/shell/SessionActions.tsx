@@ -1,6 +1,5 @@
 "use client";
 
-import NextLink from "next/link";
 import { useTranslations } from "next-intl";
 import { Link as ChakraLink, Skeleton, Text } from "@chakra-ui/react";
 
@@ -29,13 +28,14 @@ export function SessionActions() {
       <>
         <ChakraLink
           asChild
+          display={{ base: "none", sm: "inline-flex" }}
           color="muted"
           fontSize="sm"
           fontWeight="medium"
           textDecoration="none"
           _hover={{ color: "fg", textDecoration: "none" }}
         >
-          <NextLink href="#">{t("developers")}</NextLink>
+          <Link href="/developers">{t("developers")}</Link>
         </ChakraLink>
         <Button
           size="sm"
