@@ -1,21 +1,20 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "baseUrl": "..",
     "noEmit": true,
     "rootDir": "../",
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "paths": {
-      "#app": ["src/app.ts"],
-      "#helpers/*": ["src/helpers/*.ts"],
-      "#modules/*": ["src/modules/*.ts"],
-      "#routes/*": ["src/routes/*.ts"],
-      "#test/*": ["test/*.ts"],
-      "#types/*": ["src/types/*.ts"],
-      "#plugins/*": ["src/plugins/*.ts"],
-      "#config/*": ["src/config/*.ts"],
-      "#constants": ["src/constants/index.ts"]
+      "#app": ["../src/app.ts"],
+      "#helpers/*": ["../src/helpers/*.ts"],
+      "#modules/*": ["../src/modules/*.ts"],
+      "#routes/*": ["../src/routes/*.ts"],
+      "#test/*": ["../test/*.ts"],
+      "#types/*": ["../src/types/*.ts"],
+      "#plugins/*": ["../src/plugins/*.ts"],
+      "#config/*": ["../src/config/*.ts"],
+      "#constants": ["../src/constants/index.ts"]
     }
   },
   "include": ["../src/**/*.ts", "**/*.ts"]

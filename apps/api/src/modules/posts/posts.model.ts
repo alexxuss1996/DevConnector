@@ -1,6 +1,6 @@
 import mongoose, { Schema, Types } from "mongoose";
 
-interface IComment {
+export interface IComment {
   _id?: Types.ObjectId;
   userId: Types.ObjectId;
   text: string;

@@ -2,10 +2,10 @@
 import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { ApiError } from "@/lib/api/client";
+import { API_URL, ApiError } from "@/lib/api/client";
 
 vi.mock("next/navigation", () => ({
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams("next=/posts"),
 }));
 
 vi.mock("@/i18n/navigation", () => ({
@@ -37,6 +37,13 @@ describe("LoginPage", () => {
     expect(container.querySelector("h1")?.textContent).toBe("Iniciar sesión");
     expect(container.textContent).toContain("Iniciar sesión con Google");
     expect(container.textContent).toContain("Correo electrónico");
+    expect(
+      container
+        .querySelector('a[href*="/auth/google"]')
+        ?.getAttribute("href"),
+    ).toBe(
+      `${API_URL}/auth/google?next=${encodeURIComponent("/es/posts")}`,
+    );
 
     await act(async () => root.unmount());
     container.remove();

@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Flex, Input, Link as ChakraLink, Text } from "@chakra-ui/react";
 
@@ -21,7 +21,8 @@ import { Field } from "@/components/ui/field";
 import { InputGroup } from "@/components/ui/input-group";
 import { PasswordInput } from "@/components/ui/password-input";
 import { useApiErrorMessage } from "@/i18n/api-errors";
-import { safeNextPath } from "@/lib/auth-redirect";
+import { localizedNextPath, safeNextPath } from "@/lib/auth-redirect";
+import type { Locale } from "@/i18n/routing";
 import { useRegisterMutation } from "@/lib/queries";
 
 // Mirrors the API's RegisterUserSchema (password min 8, name 3-30).
@@ -41,6 +42,7 @@ const STRENGTH_KEYS = ["", "weak", "fair", "good", "strong"] as const;
 
 function RegisterForm() {
   const t = useTranslations("auth");
+  const locale = useLocale() as Locale;
   const router = useRouter();
   const next = safeNextPath(useSearchParams().get("next"));
   const register = useRegisterMutation();
@@ -81,7 +83,10 @@ function RegisterForm() {
       subtitle={t("signUpSubtitle")}
       maxW="540px"
     >
-      <GoogleAuthButton label={t("googleSignUp")} />
+      <GoogleAuthButton
+        label={t("googleSignUp")}
+        next={localizedNextPath(next, locale)}
+      />
       <AuthDivider label={t("registerDivider")} />
 
       <form onSubmit={onSubmit} style={{ display: "grid", gap: 16 }}>

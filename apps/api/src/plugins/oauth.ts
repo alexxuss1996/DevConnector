@@ -19,9 +19,6 @@ export default fp(async (fastify) => {
       issuer: "https://accounts.google.com",
     },
 
-    // Note: global path (not under /auth prefix) to avoid colliding with
-    // routes/auth/* which mounts GET /auth/google/callback.
-    startRedirectPath: "/auth/google",
     callbackUri: env.GOOGLE_CALLBACK_URL,
 
     pkce: "S256",

@@ -38,6 +38,8 @@ describe("safeNextPath", () => {
     expect(safeNextPath("/posts?page=2")).toBe("/posts?page=2");
     expect(safeNextPath("https://evil.example")).toBe("/");
     expect(safeNextPath("//evil.example")).toBe("/");
+    expect(safeNextPath("/\\evil.example")).toBe("/");
+    expect(safeNextPath("/posts\nfoo")).toBe("/");
     expect(safeNextPath(null)).toBe("/");
   });
 });

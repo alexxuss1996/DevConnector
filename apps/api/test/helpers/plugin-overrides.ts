@@ -1,7 +1,7 @@
 import fp from "fastify-plugin";
 
 /**
- * The only method src/routes uses on the namespace today. The route-facing
+ * The methods src/routes uses on the namespace. The route-facing
  * type comes from the `declare module "fastify"` augmentation in
  * src/types/fastify.d.ts, so a route calling a second method would still
  * typecheck against the real OAuth2Namespace while failing here at runtime
@@ -16,6 +16,9 @@ export const oauthStubNamespace = () => ({
   getAccessTokenFromAuthorizationCodeFlow: async () => ({
     token: { access_token: "google-access-token", token_type: "Bearer" },
   }),
+  generateAuthorizationUri: async () => {
+    return "https://accounts.google.com/o/oauth2/v2/auth";
+  },
 });
 
 /**

@@ -3,12 +3,11 @@
   "compilerOptions": {
     "outDir": "./dist",
     "rootDir": "./src",
-    "baseUrl": "./",
+    "declaration": true,
     "sourceMap": true,
     "target": "ES2022",
     "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "esModuleInterop": true
+    "moduleResolution": "NodeNext"
   },
   "include": ["src/**/*.ts"]
 }

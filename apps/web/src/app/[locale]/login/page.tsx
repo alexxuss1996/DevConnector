@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link as ChakraLink, Text, Input } from "@chakra-ui/react";
 
@@ -20,11 +20,13 @@ import { Field } from "@/components/ui/field";
 import { InputGroup } from "@/components/ui/input-group";
 import { PasswordInput } from "@/components/ui/password-input";
 import { useApiErrorMessage } from "@/i18n/api-errors";
-import { safeNextPath } from "@/lib/auth-redirect";
+import { localizedNextPath, safeNextPath } from "@/lib/auth-redirect";
+import type { Locale } from "@/i18n/routing";
 import { useLoginMutation } from "@/lib/queries";
 
 function LoginForm() {
   const t = useTranslations("auth");
+  const locale = useLocale() as Locale;
   const router = useRouter();
   const next = safeNextPath(useSearchParams().get("next"));
   const login = useLoginMutation();
@@ -52,7 +54,10 @@ function LoginForm() {
       title={t("signInTitle")}
       subtitle={t("signInSubtitle")}
     >
-      <GoogleAuthButton label={t("googleSignIn")} />
+      <GoogleAuthButton
+        label={t("googleSignIn")}
+        next={localizedNextPath(next, locale)}
+      />
       <AuthDivider label={t("emailDivider")} />
 
       <form onSubmit={onSubmit} style={{ display: "grid", gap: 16 }}>

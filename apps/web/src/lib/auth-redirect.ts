@@ -10,7 +10,16 @@ export function loginHref(next: string) {
 
 /** Only same-site paths are safe redirect targets after login. */
 export function safeNextPath(next: string | null): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return "/";
+  if (
+    [...next].some((char) => {
+      const code = char.charCodeAt(0);
+      return char === "\\" || code < 0x20 || code === 0x7f;
+    })
+  ) {
+    return "/";
+  }
+  return next;
 }
 
 /**
